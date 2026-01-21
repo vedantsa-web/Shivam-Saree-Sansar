@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shivam Saree Sansar - Sarees & Ethnic Wear</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:Arial, Helvetica, sans-serif; background:#f9f9f9; color:#333; line-height:1.6; }
+
+    header {
+      background:#000; color:white; padding:1rem; position:sticky; top:0; z-index:100;
+    }
+    nav {
+      display:flex; justify-content:space-between; align-items:center; max-width:1200px; margin:0 auto;
+    }
+    .logo { font-size:1.8rem; font-weight:bold; }
+    .nav-links {
+      list-style:none; display:flex; gap:1.8rem; align-items:center;
+    }
+    .nav-links a {
+      color:white; text-decoration:none; padding:0.6rem 1.2rem; transition:0.3s;
+    }
+    .nav-links a:hover { background:#222; border-radius:8px; }
+    .cart-badge {
+      background:#e74c3c; color:white; border-radius:50%; padding:0.3rem 0.7rem; font-size:0.85rem;
+      vertical-align:super; margin-left:0.4rem;
+    }
+    .burger { display:none; flex-direction:column; cursor:pointer; }
+    .burger div { width:28px; height:4px; background:white; margin:5px; transition:0.3s; }
+    @media (max-width:768px) {
+      .nav-links { display:none; flex-direction:column; position:absolute; top:70px; left:0; width:100%; background:#000; }
+      .nav-links.active { display:flex; }
+      .burger { display:flex; }
+    }
+
+    .hero { height:70vh; position:relative; overflow:hidden; }
+    .slider { display:flex; width:300%; animation:slide 18s infinite; }
+    .slide {
+      width:100%; height:70vh; background-size:cover; background-position:center;
+      display:flex; align-items:center; justify-content:center; text-align:center; color:white; position:relative;
+    }
+    .slide::before { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); }
+    .slide-content { z-index:1; }
+    .slide-content h1 { font-size:4rem; margin-bottom:1.2rem; }
+    .slide-content p { font-size:1.6rem; margin-bottom:2.5rem; }
+    @keyframes slide {
+      0%,33% { transform:translateX(0); }
+      33.1%,66% { transform:translateX(-100%); }
+      66.1%,100% { transform:translateX(-200%); }
+    }
+
+    .btn {
+      background:#e74c3c; color:white; padding:1rem 2.5rem; text-decoration:none;
+      border-radius:50px; font-weight:bold; transition:0.3s; border:none; cursor:pointer; font-size:1.1rem;
+    }
+    .btn:hover { background:#c0392b; transform:translateY(-4px); }
+
+    .promo { background:#f1c40f; color:#111; text-align:center; padding:1.2rem; font-size:1.3rem; font-weight:bold; }
+
+    section { padding:4rem 1rem; max-width:1200px; margin:0 auto; }
+    h2 { text-align:center; margin-bottom:3rem; font-size:2.8rem; color:#111; }
+
+    .grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:2.5rem;
+    }
+    .card {
+      background:white; border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.15);
+      transition:transform 0.4s, box-shadow 0.4s;
+    }
+    .card:hover { transform:scale(1.06); box-shadow:0 15px 30px rgba(0,0,0,0.2); }
+    .card img { width:100%; height:340px; object-fit:cover; }
+    .card-info { padding:1.5rem; text-align:center; }
+    .card h3 { margin-bottom:0.8rem; color:#111; }
+    .price { color:#e74c3c; font-size:1.5rem; font-weight:bold; margin:1rem 0; }
+    .qty-control {
+      display:flex; align-items:center; justify-content:center; gap:1rem; margin:1rem 0;
+    }
+    .qty-control input {
+      width:70px; text-align:center; padding:0.6rem; border:1px solid #ccc; border-radius:8px; font-size:1rem;
+    }
+    .qty-btn {
+      background:#eee; border:none; width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1.3rem;
+    }
+
+    #cart-items { margin:2.5rem 0; }
+    .cart-item {
+      display:flex; justify-content:space-between; align-items:center; background:#fff; padding:1.2rem;
+      margin-bottom:1.2rem; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    }
+    .cart-item img { width:90px; height:90px; object-fit:cover; border-radius:8px; }
+    .cart-item-info { flex:1; margin:0 1.5rem; }
+    .cart-total { font-size:1.6rem; text-align:right; margin:2.5rem 0; font-weight:bold; color:#111; }
+    .remove-btn { background:#e74c3c; color:white; border:none; padding:0.7rem 1.4rem; border-radius:8px; cursor:pointer; }
+
+    .form-container {
+      background:#fff; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.15); padding:3rem; margin:2rem auto; max-width:700px;
+    }
+    label { display:block; margin:1.2rem 0 0.5rem; font-weight:bold; color:#222; }
+    input, textarea {
+      width:100%; padding:1rem; border:1px solid #ddd; border-radius:8px; font-size:1rem;
+    }
+
+    footer {
+      background:#000; color:white; text-align:center; padding:2.5rem; margin-top:4rem;
+    }
+    .social-icons a { color:white; margin:0 1.5rem; font-size:1.8rem; text-decoration:none; }
+    .social-icons a:hover { color:#e74c3c; }
+
+    #back-to-top {
+      position:fixed; bottom:25px; right:25px; background:#e74c3c; color:white; padding:1.2rem;
+      border-radius:50%; display:none; cursor:pointer; font-size:1.6rem; border:none;
+    }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    section, .form-container { opacity:0; animation:fadeIn 1.2s forwards; animation-delay:0.6s; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Shivam Saree Sansar</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#cart">Cart <span id="cart-count" class="cart-badge">0</span></a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="burger" onclick="toggleMenu()">
+        <div></div><div></div><div></div>
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="slider">
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800');">
+        <div class="slide-content">
+          <h1>Shivam Saree Sansar</h1>
+          <p>Elegant Sarees for Every Occasion</p>
+          <a href="#shop" class="btn">Shop Now</a>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=800');">
+        <div class="slide-content">
+          <h1>New Collection</h1>
+          <p>Timeless Designs, Modern Grace</p>
+          <a href="#shop" class="btn">Explore</a>
+        </div>
+      </div>
+      <div class="slide" style="background-image:url('https://shopkarishma.com/cdn/shop/articles/Traditional_Collection.jpg?v=1723099341&width=1714');">
+        <div class="slide-content">
+          <h1>Festive Special</h1>
+          <p>Shine this Season</p>
+          <a href="#shop" class="btn">Grab Deals</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="promo">Special Festive Offer: 15% Off on All Sarees! Code: SHIVAM15</div>
+
+  <section id="shop">
+    <h2>Our Beautiful Collection</h2>
+    <div class="grid">
+      <div class="card" data-id="1" data-name="Designer Silk Saree" data-price="89.99" data-img="https://shopkarishma.com/cdn/shop/articles/Traditional_Collection.jpg?v=1723099341&width=1714">
+        <img src="https://shopkarishma.com/cdn/shop/articles/Traditional_Collection.jpg?v=1723099341&width=1714" alt="Designer Silk Saree">
+        <div class="card-info">
+          <h3>Designer Silk Saree</h3>
+          <div class="price">$89.99</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-id="2" data-name="Banarasi Saree" data-price="129.99" data-img="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400">
+        <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400" alt="Banarasi Saree">
+        <div class="card-info">
+          <h3>Banarasi Saree</h3>
+          <div class="price">$129.99</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-id="3" data-name="Georgette Printed Saree" data-price="59.99" data-img="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=400">
+        <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=400" alt="Georgette Printed Saree">
+        <div class="card-info">
+          <h3>Georgette Printed Saree</h3>
+          <div class="price">$59.99</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card" data-id="4" data-name="Cotton Casual Saree" data-price="39.99" data-img="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=400">
+        <img src="https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=400" alt="Cotton Casual Saree">
+        <div class="card-info">
+          <h3>Cotton Casual Saree</h3>
+          <div class="price">$39.99</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" value="1" min="1" class="qty-input">
+            <button class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
+          <button class="btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cart">
+    <h2>Your Shopping Cart</h2>
+    <div id="cart-items"></div>
+    <p class="cart-total">Total: <span id="cart-total">$0.00</span></p>
+    <button class="btn" onclick="clearCart()" style="background:#e74c3c; margin:1.5rem auto; display:block;">Clear Cart</button>
+  </section>
+
+  <section id="about">
+    <h2>About Shivam Saree Sansar</h2>
+    <div style="max-width:900px; margin:0 auto; text-align:center; font-size:1.2rem;">
+      <p>Welcome to Shivam Saree Sansar – your one-stop destination for exquisite sarees and ethnic wear in Mumbai.<br>
+      We bring you handpicked collections of silk, Banarasi, georgette, cotton and designer sarees for weddings, festivals and daily wear.<br>
+      Quality | Tradition | Elegance – since 2025.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="form-container">
+      <h1>Get in Touch</h1>
+      <form id="contactForm">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" required>
+
+        <label for="phone">Phone Number (with country code) *</label>
+        <input type="tel" id="phone" placeholder="e.g. 919876543210" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email">
+
+        <label for="address">Delivery Address</label>
+        <textarea id="address" rows="3"></textarea>
+
+        <label for="message">Your Message / Order Details</label>
+        <textarea id="message" rows="5"></textarea>
+
+        <button type="submit" class="btn" style="margin-top:2rem; background:#27ae60;">Send to WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank">FB</a>
+      <a href="https://instagram.com" target="_blank">IG</a>
+      <a href="https://wa.me/919XXXXXXXXX" target="_blank">WA</a>
+    </div>
+    <p>© 2026 Shivam Saree Sansar • Mumbai, Maharashtra • Made with ❤️</p>
+  </footer>
+
+  <button id="back-to-top" onclick="scrollToTop()">↑</button>
+
+  <script>
+    // Menu toggle
+    function toggleMenu() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    }
+
+    // Quantity change
+    function changeQty(btn, delta) {
+      let input = btn.parentElement.querySelector('input');
+      let val = parseInt(input.value) + delta;
+      if (val >= 1) input.value = val;
+    }
+
+    // Cart logic
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartDisplay();
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      let count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cart-count').textContent = count;
+    }
+
+    function addToCart(btn) {
+      let card = btn.closest('.card');
+      let id = card.dataset.id;
+      let name = card.dataset.name;
+      let price = parseFloat(card.dataset.price);
+      let img = card.dataset.img;
+      let qty = parseInt(card.querySelector('.qty-input').value);
+
+      let existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.quantity += qty;
+      } else {
+        cart.push({ id, name, price, quantity: qty, img });
+      }
+
+      saveCart();
+      alert(`${name} (${qty}) added to cart!`);
+    }
+
+    function updateCartDisplay() {
+      let container = document.getElementById('cart-items');
+      if (!container) return;
+
+      container.innerHTML = '';
+      let total = 0;
+
+      cart.forEach(item => {
+        let itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        let div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <p>$${item.price.toFixed(2)} × ${item.quantity} = $${itemTotal.toFixed(2)}</p>
+          </div>
+          <div class="qty-control" style="margin:0;">
+            <button class="qty-btn" onclick="updateItemQty('${item.id}', -1)">-</button>
+            <input type="number" value="${item.quantity}" min="1" readonly style="width:60px;">
+            <button class="qty-btn" onclick="updateItemQty('${item.id}', 1)">+</button>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart('${item.id}')">Remove</button>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function updateItemQty(id, delta) {
+      let item = cart.find(i => i.id === id);
+      if (item) {
+        item.quantity = Math.max(1, item.quantity + delta);
+        saveCart();
+      }
+    }
+
+    function removeFromCart(id) {
+      if (confirm('Remove this item?')) {
+        cart = cart.filter(item => item.id !== id);
+        saveCart();
+      }
+    }
+
+    function clearCart() {
+      if (confirm('Clear entire cart?')) {
+        cart = [];
+        saveCart();
+      }
+    }
+
+    // WhatsApp form - improved with api.whatsapp.com & encodeURIComponent
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name    = document.getElementById('name').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const msg     = document.getElementById('message').value.trim();
+
+      if (!name || !phone) {
+        alert('Please fill in Full Name and Phone Number (with country code, e.g. 919876543210)');
+        return;
+      }
+
+      let text = `New Enquiry from Shivam Saree Sansar Website\n\n`;
+      text += `Name: ${name}\n`;
+      text += `Phone: ${phone}\n`;
+      if (email)   text += `Email: ${email}\n`;
+      if (address) text += `Address: ${address}\n`;
+      if (msg)     text += `\nMessage:\n${msg}\n`;
+
+      const encodedText = encodeURIComponent(text);
+      const waNumber = "918275728882";  // ← CHANGE THIS to your real number (91 + 10 digits, no + or spaces)
+
+      const waUrl = `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodedText}`;
+
+      window.open(waUrl, '_blank');
+    });
+
+    // Back to top
+    window.onscroll = () => {
+      let btn = document.getElementById('back-to-top');
+      btn.style.display = (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) ? 'block' : 'none';
+    };
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Init cart
+    updateCartBadge();
+    updateCartDisplay();
+  </script>
+
+</body>
+</html>
